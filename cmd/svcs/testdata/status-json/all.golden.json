@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "services": [
+    {
+      "name": "crashed",
+      "label": "com.svcs.crashed",
+      "fragment": "<fixtures>/fragments/services.yaml",
+      "file": "present",
+      "loaded": true,
+      "kind": "at-load",
+      "state": "not running",
+      "pid": null,
+      "runs": 3,
+      "lastExitCode": 17,
+      "health": "fail",
+      "checkedAt": "2026-12-03T12:00:00Z"
+    },
+    {
+      "name": "daemon",
+      "label": "com.svcs.daemon",
+      "fragment": "<fixtures>/fragments/services.yaml",
+      "file": "present",
+      "loaded": true,
+      "kind": "daemon",
+      "state": "running",
+      "pid": 1234,
+      "runs": 7,
+      "lastExitCode": 0,
+      "health": "ok",
+      "checkedAt": "2026-12-03T12:00:00Z"
+    },
+    {
+      "name": "missing",
+      "label": "com.svcs.missing",
+      "fragment": "<fixtures>/fragments/services.yaml",
+      "file": "missing",
+      "loaded": false,
+      "kind": "at-load",
+      "state": "not running",
+      "pid": null,
+      "runs": 0,
+      "lastExitCode": null,
+      "health": "none",
+      "checkedAt": "2026-12-03T12:00:00Z"
+    },
+    {
+      "name": "schedule",
+      "label": "com.svcs.schedule",
+      "fragment": "<fixtures>/fragments/services.yaml",
+      "file": "present",
+      "loaded": true,
+      "kind": "schedule",
+      "schedule": {
+        "minute": 0,
+        "hour": 5
+      },
+      "state": "waiting",
+      "pid": null,
+      "runs": 0,
+      "lastExitCode": null,
+      "health": "none",
+      "checkedAt": "2026-12-03T12:00:00Z"
+    }
+  ]
+}

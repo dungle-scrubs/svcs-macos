@@ -1,0 +1,21 @@
+version: 1
+services:
+  daemon:
+    command: /bin/sleep
+    args: ['999']
+    keepAlive: true
+    health:
+      command: 'true'
+  schedule:
+    command: /bin/echo
+    runAtLoad: false
+    schedule:
+      minute: 0
+      hour: 5
+  crashed:
+    command: /bin/false
+    health:
+      command: 'printf diagnostic; printf diagnostic >&2; false'
+  missing:
+    command: /bin/echo
+    runAtLoad: false

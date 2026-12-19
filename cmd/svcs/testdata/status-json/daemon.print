@@ -1,0 +1,17 @@
+gui/501/com.svcs.daemon = {
+	active count = 1
+	state = running
+	environment = {
+		pid = 99999
+		runs = 99999
+		last exit code = 99
+	}
+	runs = 7
+	pid = 1234
+	last exit code = 0
+	endpoints = {
+		"example" = {
+			state = waiting
+		}
+	}
+}

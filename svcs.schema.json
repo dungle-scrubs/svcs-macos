@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/dungle-scrubs/svcs-macos/main/svcs.schema.json",
+  "title": "svcs services fragment",
+  "description": "v1 schema for svcs service fragments (~/.config/svcs/fragments/<name>.yml). Each fragment is validated independently.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "services"],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "const": 1,
+      "description": "Schema version. Must equal 1."
+    },
+    "services": {
+      "type": "object",
+      "description": "Map of service name to service definition. The service name is the YAML map key.",
+      "additionalProperties": { "$ref": "#/$defs/service" }
+    }
+  },
+  "$defs": {
+    "service": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["command"],
+      "properties": {
+        "label": {
+          "type": "string",
+          "description": "launchd job label. Defaults to com.svcs.<service-name> if omitted.",
+          "minLength": 1
+        },
+        "command": {
+          "type": "string",
+          "description": "Executable path. Absolute or ~-prefixed.",
+          "minLength": 1
+        },
+        "args": {
+          "type": "array",
+          "description": "Arguments passed to command.",
+          "items": { "type": "string" },
+          "default": []
+        },
+        "workingDirectory": {
+          "type": "string",
+          "description": "Working directory for the launched process. If unset, launchd default applies.",
+          "minLength": 1
+        },
+        "runAtLoad": {
+          "type": "boolean",
+          "description": "Whether launchd starts the job at load time.",
+          "default": true
+        },
+        "keepAlive": {
+          "description": "Whether launchd restarts the job. Bool form is a blanket policy; object form expresses sub-conditions (mirrors launchd's KeepAlive dict).",
+          "default": false,
+          "oneOf": [
+            { "type": "boolean" },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "minProperties": 1,
+              "properties": {
+                "successfulExit": {
+                  "type": "boolean",
+                  "description": "If false, restart only when the job exits non-zero (do not restart on clean exits)."
+                },
+                "crashed": {
+                  "type": "boolean",
+                  "description": "If true, restart whenever the job is terminated by a signal."
+                },
+                "networkState": {
+                  "type": "boolean",
+                  "description": "Tie restart behavior to network reachability."
+                },
+                "afterInitialDemand": {
+                  "type": "boolean",
+                  "description": "Keep alive only after the job has been launched at least once on demand."
+                }
+              }
+            }
+          ]
+        },
+        "throttleInterval": {
+          "type": "integer",
+          "description": "Minimum seconds between restart attempts. launchd defaults to 10 if unset.",
+          "minimum": 0
+        },
+        "schedule": {
+          "type": "object",
+          "description": "launchd StartCalendarInterval. Each missing field is treated by launchd as 'any', so { hour: 5, minute: 0 } fires daily at 05:00. Combine with runAtLoad: true to catch up after sleep/login.",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "minute":  { "type": "integer", "minimum": 0, "maximum": 59 },
+            "hour":    { "type": "integer", "minimum": 0, "maximum": 23 },
+            "day":     { "type": "integer", "minimum": 1, "maximum": 31, "description": "Day of month." },
+            "weekday": { "type": "integer", "minimum": 0, "maximum": 7,  "description": "0 and 7 both mean Sunday, per launchd." },
+            "month":   { "type": "integer", "minimum": 1, "maximum": 12 }
+          }
+        },
+        "processType": {
+          "type": "string",
+          "description": "QoS class hint for launchd. See man launchd.plist for semantics.",
+          "enum": ["Background", "Standard", "Adaptive", "Interactive"]
+        },
+        "opchainIdentity": {
+          "type": "string",
+          "description": "The opchain identity that resolves this service's op:// references, at launch and in doctor. Unset means primary, with bare op as the fallback when opchain is not installed. When set, the service starts only through opchain under that identity, never through bare op.",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "environment": {
+          "type": "object",
+          "description": "Environment variables. Values starting with op:// are resolved at runtime by op run (through opchain when it is installed) and are never written to disk.",
+          "additionalProperties": { "type": "string" }
+        },
+        "logs": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "stdout": { "type": "string", "minLength": 1 },
+            "stderr": { "type": "string", "minLength": 1 }
+          }
+        },
+        "health": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "command": {
+              "type": "string",
+              "description": "Shell command run by svcs doctor and compact or JSON status to check service health.",
+              "minLength": 1
+            },
+            "timeoutSeconds": {
+              "type": "number",
+              "description": "Health command timeout in seconds.",
+              "exclusiveMinimum": 0,
+              "default": 5
+            }
+          }
+        }
+      }
+    }
+  }
+}

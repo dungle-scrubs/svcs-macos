@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+	<dict>
+		<key>KeepAlive</key>
+		<false/>
+		<key>Label</key>
+		<string>com.svcs.backup</string>
+		<key>ProgramArguments</key>
+		<array>
+			<string>/usr/bin/true</string>
+		</array>
+		<key>RunAtLoad</key>
+		<false/>
+		<key>StartCalendarInterval</key>
+		<dict>
+			<key>Hour</key>
+			<integer>2</integer>
+			<key>Minute</key>
+			<integer>0</integer>
+		</dict>
+		<key>com.svcs.fragment</key>
+		<string>demo</string>
+		<key>com.svcs.installID</key>
+		<string>12345678-1234-4123-8123-123456789abc</string>
+		<key>com.svcs.managed</key>
+		<true/>
+		<key>com.svcs.serviceName</key>
+		<string>backup</string>
+	</dict>
+</plist>

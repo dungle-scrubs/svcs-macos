@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+	<dict>
+		<key>KeepAlive</key>
+		<dict>
+			<key>Crashed</key>
+			<true/>
+			<key>SuccessfulExit</key>
+			<false/>
+		</dict>
+		<key>Label</key>
+		<string>com.svcs.tool-proxy</string>
+		<key>ProcessType</key>
+		<string>Background</string>
+		<key>ProgramArguments</key>
+		<array>
+			<string>/Users/test/dev/tool-proxy/launchd/start-tool-proxy-host.sh</string>
+		</array>
+		<key>RunAtLoad</key>
+		<true/>
+		<key>ThrottleInterval</key>
+		<integer>10</integer>
+		<key>com.svcs.installID</key>
+		<string>11111111-2222-4333-8444-555555555555</string>
+		<key>com.svcs.managed</key>
+		<true/>
+		<key>com.svcs.serviceName</key>
+		<string>tool-proxy</string>
+	</dict>
+</plist>

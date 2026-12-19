@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../../../svcs.schema.json
+#
+# Smoke fixture for M7. Used to exercise apply / idempotent re-apply / loaded-state
+# self-heal against real launchctl on the user's machine.
+#
+# All keys here use the test-helloworld YAML name → label com.svcs.test-helloworld,
+# so cleanup is easy: `launchctl bootout gui/$UID/com.svcs.test-helloworld &&
+# rm ~/Library/LaunchAgents/com.svcs.test-helloworld.plist`.
+version: 1
+services:
+  test-helloworld:
+    # /bin/sh emits a banner before sleeping, so `svcs logs` has
+    # something visible to cat or tail.
+    command: /bin/sh
+    args:
+      - -c
+      - 'echo "svcs test-helloworld banner"; sleep 999'
+    runAtLoad: true
+    keepAlive: false
+    logs:
+      stdout: ~/Library/Logs/svcs-test/hello-world.log
+      stderr: ~/Library/Logs/svcs-test/hello-world.err.log

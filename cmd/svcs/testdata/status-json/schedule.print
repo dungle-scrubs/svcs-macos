@@ -1,0 +1,6 @@
+gui/501/com.svcs.schedule = {
+	active count = 0
+	state = waiting
+	runs = 0
+	last exit code = (never exited)
+}

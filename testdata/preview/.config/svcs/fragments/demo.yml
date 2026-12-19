@@ -1,0 +1,6 @@
+version: 1
+services:
+  backup:
+    command: /usr/bin/true
+    runAtLoad: false
+    schedule: { hour: 4, minute: 0 }

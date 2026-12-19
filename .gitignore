@@ -1,0 +1,20 @@
+# Durable task evidence
+.scratch/
+
+# Build artifacts
+/svcs
+/dist/
+/bin/
+
+# Go
+*.test
+*.out
+coverage.txt
+
+# Editor
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
